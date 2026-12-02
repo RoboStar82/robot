@@ -211,7 +211,7 @@ MP_MATCH_COMPRESSED("zero step", "\377\305step")
 // Total data length:       1168
 // Predicted saving:        2404
 
-// gzip length:             3466
-// Percentage of gzip:      116.9%
-// zlib length:             3454
-// Percentage of zlib:      117.3%
+// gzip length:             3478
+// Percentage of gzip:      116.5%
+// zlib length:             3466
+// Percentage of zlib:      116.9%

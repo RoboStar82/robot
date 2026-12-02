@@ -1,4 +1,6 @@
 
+MICROPY_USE_COMPILER_PLUGIN = none
+
 include micropython/py/mkenv.mk
 
 PORT_STM32 = micropython/ports/stm32

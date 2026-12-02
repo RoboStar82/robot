@@ -390,10 +390,6 @@ Q(_space_)
 
 Q(_star_)
 
-Q(_star_)
-
-Q(_star_)
-
 Q(abs)
 
 Q(acos)
@@ -459,6 +455,8 @@ Q(bool)
 Q(bool)
 
 Q(bound_method)
+
+Q(buf_contains_ptrs)
 
 Q(builtins)
 

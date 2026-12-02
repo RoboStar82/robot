@@ -265,13 +265,13 @@ void WeAct_Core_early_init(void);
 
 
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/cores/arduino/variant.h" 1
-# 13 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/cores/arduino/variant.h"
+# 18 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/cores/arduino/variant.h"
        
 
 # 1 "./../../variants/weact_mini_stm32h743vit6/variant_WeActMiniH7xx.h" 1
 # 13 "./../../variants/weact_mini_stm32h743vit6/variant_WeActMiniH7xx.h"
        
-# 283 "./../../variants/weact_mini_stm32h743vit6/variant_WeActMiniH7xx.h"
+# 284 "./../../variants/weact_mini_stm32h743vit6/variant_WeActMiniH7xx.h"
 void SysClkHalfSpeed();
 
 
@@ -279,7 +279,7 @@ void SysClkHalfSpeed();
 
 
 void SysClkFullSpeed();
-# 16 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/cores/arduino/variant.h" 2
+# 21 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/cores/arduino/variant.h" 2
 # 5 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf.h" 2
 # 13 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf.h"
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf_default.h" 1
@@ -292,7 +292,7 @@ void SysClkFullSpeed();
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h" 1
 # 29 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h" 1
-# 126 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+# 122 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h" 1
 # 48 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h"
 typedef enum
@@ -2716,7 +2716,8 @@ extern const uint8_t D1CorePrescTable[16] ;
 # 85 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h"
 extern void SystemInit(void);
 extern void SystemCoreClockUpdate(void);
-extern void ExitRun0Mode(void);
+
+  extern void ExitRun0Mode(void) __attribute__((optimize("Os")));
 # 232 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h" 2
 # 242 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h"
 typedef struct
@@ -4507,7 +4508,7 @@ typedef struct
   volatile uint32_t AXI_INI6_FN_MOD;
 
 } GPV_TypeDef;
-# 127 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h" 2
+# 123 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h" 2
 # 180 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
 typedef enum
 {
@@ -5699,7 +5700,7 @@ void HAL_RCCEx_CRS_ErrorCallback(uint32_t Error);
 # 7959 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h" 2
 # 7969 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h"
 HAL_StatusTypeDef HAL_RCC_DeInit(void);
-HAL_StatusTypeDef HAL_RCC_OscConfig(RCC_OscInitTypeDef *RCC_OscInitStruct);
+HAL_StatusTypeDef HAL_RCC_OscConfig(const RCC_OscInitTypeDef *RCC_OscInitStruct);
 HAL_StatusTypeDef HAL_RCC_ClockConfig(const RCC_ClkInitTypeDef *RCC_ClkInitStruct, uint32_t FLatency);
 # 7981 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h"
 void HAL_RCC_MCOConfig(uint32_t RCC_MCOx, uint32_t RCC_MCOSource, uint32_t RCC_MCODiv);
@@ -9224,8 +9225,8 @@ HAL_StatusTypeDef HAL_CRC_DeInit(CRC_HandleTypeDef *hcrc);
 void HAL_CRC_MspInit(CRC_HandleTypeDef *hcrc);
 void HAL_CRC_MspDeInit(CRC_HandleTypeDef *hcrc);
 # 311 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_crc.h"
-uint32_t HAL_CRC_Accumulate(CRC_HandleTypeDef *hcrc, uint32_t pBuffer[], uint32_t BufferLength);
-uint32_t HAL_CRC_Calculate(CRC_HandleTypeDef *hcrc, uint32_t pBuffer[], uint32_t BufferLength);
+uint32_t HAL_CRC_Accumulate(CRC_HandleTypeDef *hcrc, const uint32_t pBuffer[], uint32_t BufferLength);
+uint32_t HAL_CRC_Calculate(CRC_HandleTypeDef *hcrc, const uint32_t pBuffer[], uint32_t BufferLength);
 # 321 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_crc.h"
 HAL_CRC_StateTypeDef HAL_CRC_GetState(const CRC_HandleTypeDef *hcrc);
 # 442 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf_default.h" 2
@@ -10219,12 +10220,12 @@ typedef struct
   uint32_t TimeOutActivation;
 
 }QSPI_MemoryMappedTypeDef;
-# 562 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
+# 573 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
 HAL_StatusTypeDef HAL_QSPI_Init (QSPI_HandleTypeDef *hqspi);
 HAL_StatusTypeDef HAL_QSPI_DeInit (QSPI_HandleTypeDef *hqspi);
 void HAL_QSPI_MspInit (QSPI_HandleTypeDef *hqspi);
 void HAL_QSPI_MspDeInit(QSPI_HandleTypeDef *hqspi);
-# 575 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
+# 586 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
 void HAL_QSPI_IRQHandler(QSPI_HandleTypeDef *hqspi);
 
 
@@ -10259,7 +10260,7 @@ void HAL_QSPI_StatusMatchCallback (QSPI_HandleTypeDef *hqspi);
 
 
 void HAL_QSPI_TimeOutCallback (QSPI_HandleTypeDef *hqspi);
-# 623 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
+# 634 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_qspi.h"
 HAL_QSPI_StateTypeDef HAL_QSPI_GetState (const QSPI_HandleTypeDef *hqspi);
 uint32_t HAL_QSPI_GetError (const QSPI_HandleTypeDef *hqspi);
 HAL_StatusTypeDef HAL_QSPI_Abort (QSPI_HandleTypeDef *hqspi);
@@ -10268,6 +10269,10 @@ void HAL_QSPI_SetTimeout (QSPI_HandleTypeDef *hqspi, uint32_t Timeout);
 HAL_StatusTypeDef HAL_QSPI_SetFifoThreshold(QSPI_HandleTypeDef *hqspi, uint32_t Threshold);
 uint32_t HAL_QSPI_GetFifoThreshold(const QSPI_HandleTypeDef *hqspi);
 HAL_StatusTypeDef HAL_QSPI_SetFlashID (QSPI_HandleTypeDef *hqspi, uint32_t FlashID);
+
+HAL_StatusTypeDef HAL_QSPI_EnableFreeRunningClockMode(QSPI_HandleTypeDef *hqspi);
+HAL_StatusTypeDef HAL_QSPI_DisableFreeRunningClockMode(QSPI_HandleTypeDef *hqspi);
+uint32_t HAL_QSPI_IsEnabledFreeRunningClockMode(QSPI_HandleTypeDef *hqspi);
 # 538 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf_default.h" 2
 # 549 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/STM32H7xx/stm32h7xx_hal_conf_default.h"
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rtc.h" 1
@@ -11666,7 +11671,7 @@ typedef struct
   volatile HAL_TIM_DMABurstStateTypeDef DMABurstState;
 # 401 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 } TIM_HandleTypeDef;
-# 2189 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2182 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 # 1 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h" 1
 # 47 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h"
 typedef struct
@@ -11773,8 +11778,8 @@ HAL_TIM_ChannelStateTypeDef HAL_TIMEx_GetChannelNState(const TIM_HandleTypeDef *
 # 513 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h"
 void TIMEx_DMACommutationCplt(DMA_HandleTypeDef *hdma);
 void TIMEx_DMACommutationHalfCplt(DMA_HandleTypeDef *hdma);
-# 2190 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h" 2
-# 2201 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2183 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h" 2
+# 2194 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_Base_Init(TIM_HandleTypeDef *htim);
 HAL_StatusTypeDef HAL_TIM_Base_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim);
@@ -11788,7 +11793,7 @@ HAL_StatusTypeDef HAL_TIM_Base_Stop_IT(TIM_HandleTypeDef *htim);
 
 HAL_StatusTypeDef HAL_TIM_Base_Start_DMA(TIM_HandleTypeDef *htim, const uint32_t *pData, uint16_t Length);
 HAL_StatusTypeDef HAL_TIM_Base_Stop_DMA(TIM_HandleTypeDef *htim);
-# 2223 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2216 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_OC_Init(TIM_HandleTypeDef *htim);
 HAL_StatusTypeDef HAL_TIM_OC_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_OC_MspInit(TIM_HandleTypeDef *htim);
@@ -11803,7 +11808,7 @@ HAL_StatusTypeDef HAL_TIM_OC_Stop_IT(TIM_HandleTypeDef *htim, uint32_t Channel);
 HAL_StatusTypeDef HAL_TIM_OC_Start_DMA(TIM_HandleTypeDef *htim, uint32_t Channel, const uint32_t *pData,
                                        uint16_t Length);
 HAL_StatusTypeDef HAL_TIM_OC_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel);
-# 2246 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2239 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_PWM_Init(TIM_HandleTypeDef *htim);
 HAL_StatusTypeDef HAL_TIM_PWM_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef *htim);
@@ -11818,7 +11823,7 @@ HAL_StatusTypeDef HAL_TIM_PWM_Stop_IT(TIM_HandleTypeDef *htim, uint32_t Channel)
 HAL_StatusTypeDef HAL_TIM_PWM_Start_DMA(TIM_HandleTypeDef *htim, uint32_t Channel, const uint32_t *pData,
                                         uint16_t Length);
 HAL_StatusTypeDef HAL_TIM_PWM_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel);
-# 2269 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2262 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_IC_Init(TIM_HandleTypeDef *htim);
 HAL_StatusTypeDef HAL_TIM_IC_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_IC_MspInit(TIM_HandleTypeDef *htim);
@@ -11832,7 +11837,7 @@ HAL_StatusTypeDef HAL_TIM_IC_Stop_IT(TIM_HandleTypeDef *htim, uint32_t Channel);
 
 HAL_StatusTypeDef HAL_TIM_IC_Start_DMA(TIM_HandleTypeDef *htim, uint32_t Channel, uint32_t *pData, uint16_t Length);
 HAL_StatusTypeDef HAL_TIM_IC_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel);
-# 2291 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2284 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_OnePulse_Init(TIM_HandleTypeDef *htim, uint32_t OnePulseMode);
 HAL_StatusTypeDef HAL_TIM_OnePulse_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_OnePulse_MspInit(TIM_HandleTypeDef *htim);
@@ -11843,7 +11848,7 @@ HAL_StatusTypeDef HAL_TIM_OnePulse_Stop(TIM_HandleTypeDef *htim, uint32_t Output
 
 HAL_StatusTypeDef HAL_TIM_OnePulse_Start_IT(TIM_HandleTypeDef *htim, uint32_t OutputChannel);
 HAL_StatusTypeDef HAL_TIM_OnePulse_Stop_IT(TIM_HandleTypeDef *htim, uint32_t OutputChannel);
-# 2310 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2303 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_Encoder_Init(TIM_HandleTypeDef *htim, const TIM_Encoder_InitTypeDef *sConfig);
 HAL_StatusTypeDef HAL_TIM_Encoder_DeInit(TIM_HandleTypeDef *htim);
 void HAL_TIM_Encoder_MspInit(TIM_HandleTypeDef *htim);
@@ -11858,9 +11863,9 @@ HAL_StatusTypeDef HAL_TIM_Encoder_Stop_IT(TIM_HandleTypeDef *htim, uint32_t Chan
 HAL_StatusTypeDef HAL_TIM_Encoder_Start_DMA(TIM_HandleTypeDef *htim, uint32_t Channel, uint32_t *pData1,
                                             uint32_t *pData2, uint16_t Length);
 HAL_StatusTypeDef HAL_TIM_Encoder_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel);
-# 2333 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2326 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 void HAL_TIM_IRQHandler(TIM_HandleTypeDef *htim);
-# 2343 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2336 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_StatusTypeDef HAL_TIM_OC_ConfigChannel(TIM_HandleTypeDef *htim, const TIM_OC_InitTypeDef *sConfig,
                                            uint32_t Channel);
 HAL_StatusTypeDef HAL_TIM_PWM_ConfigChannel(TIM_HandleTypeDef *htim, const TIM_OC_InitTypeDef *sConfig,
@@ -11891,7 +11896,7 @@ HAL_StatusTypeDef HAL_TIM_DMABurst_MultiReadStart(TIM_HandleTypeDef *htim, uint3
 HAL_StatusTypeDef HAL_TIM_DMABurst_ReadStop(TIM_HandleTypeDef *htim, uint32_t BurstRequestSrc);
 HAL_StatusTypeDef HAL_TIM_GenerateEvent(TIM_HandleTypeDef *htim, uint32_t EventSource);
 uint32_t HAL_TIM_ReadCapturedValue(const TIM_HandleTypeDef *htim, uint32_t Channel);
-# 2382 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2375 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
 void HAL_TIM_PeriodElapsedHalfCpltCallback(TIM_HandleTypeDef *htim);
 void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef *htim);
@@ -11902,7 +11907,7 @@ void HAL_TIM_PWM_PulseFinishedHalfCpltCallback(TIM_HandleTypeDef *htim);
 void HAL_TIM_TriggerCallback(TIM_HandleTypeDef *htim);
 void HAL_TIM_TriggerHalfCpltCallback(TIM_HandleTypeDef *htim);
 void HAL_TIM_ErrorCallback(TIM_HandleTypeDef *htim);
-# 2409 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2402 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 HAL_TIM_StateTypeDef HAL_TIM_Base_GetState(const TIM_HandleTypeDef *htim);
 HAL_TIM_StateTypeDef HAL_TIM_OC_GetState(const TIM_HandleTypeDef *htim);
 HAL_TIM_StateTypeDef HAL_TIM_PWM_GetState(const TIM_HandleTypeDef *htim);
@@ -11914,7 +11919,7 @@ HAL_TIM_StateTypeDef HAL_TIM_Encoder_GetState(const TIM_HandleTypeDef *htim);
 HAL_TIM_ActiveChannel HAL_TIM_GetActiveChannel(const TIM_HandleTypeDef *htim);
 HAL_TIM_ChannelStateTypeDef HAL_TIM_GetChannelState(const TIM_HandleTypeDef *htim, uint32_t Channel);
 HAL_TIM_DMABurstStateTypeDef HAL_TIM_DMABurstState(const TIM_HandleTypeDef *htim);
-# 2433 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+# 2426 "/Users/Cinic/.platformio/packages/framework-arduinoststm32/system/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
 void TIM_Base_SetConfig(TIM_TypeDef *TIMx, const TIM_Base_InitTypeDef *Structure);
 void TIM_TI1_SetConfig(TIM_TypeDef *TIMx, uint32_t TIM_ICPolarity, uint32_t TIM_ICSelection, uint32_t TIM_ICFilter);
 void TIM_OC2_SetConfig(TIM_TypeDef *TIMx, const TIM_OC_InitTypeDef *OC_Config);
@@ -12031,9 +12036,9 @@ uint32_t mp_hal_get_hw_random_u32(void);
 # 195 "micropython/py/mpconfig.h"
 typedef intptr_t mp_int_t;
 typedef uintptr_t mp_uint_t;
-# 972 "micropython/py/mpconfig.h"
+# 994 "micropython/py/mpconfig.h"
 typedef float mp_float_t;
-# 1090 "micropython/py/mpconfig.h"
+# 1112 "micropython/py/mpconfig.h"
 typedef long long mp_timestamp_t;
 # 30 "<stdin>" 2
 
@@ -12483,10 +12488,6 @@ Q(_space_)
 
 Q(_star_)
 
-Q(_star_)
-
-Q(_star_)
-
 Q(abs)
 
 Q(acos)
@@ -12552,6 +12553,8 @@ Q(bool)
 Q(bool)
 
 Q(bound_method)
+
+Q(buf_contains_ptrs)
 
 Q(builtins)
 

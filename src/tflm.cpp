@@ -12,7 +12,7 @@ TFLM tflm;
 TFLM::TFLM() {}
 
 void TFLM::begin() {
-#include "../lib/tflite-micro/yolo/yolo26n_int8.h"
+#include "../lib/tflite-micro/model/yolo26n_int8.h"
 
     static tflite::MicroMutableOpResolver<9> micro_op_resolver;
     micro_op_resolver.AddConv2D();

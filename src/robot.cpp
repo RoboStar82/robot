@@ -35,7 +35,7 @@ void Robot::autoStart() {
 
 void Robot::autoStop() {
     if (autoTaskHandle) {
-        log_i("Robot: auto stop");
+        print("[Robot] auto stop\n");
         vTaskDelete(autoTaskHandle);
         autoTaskHandle = nullptr;
         autoEnd();
@@ -47,12 +47,13 @@ void Robot::autoEnd() {
 }
 
 void Robot::updateSpeed() {
+#ifdef ROBOT_HAS_CONTROLLER
     ControllerState_t state = controller.getState();
 
     int ly = (int)4 * state.LY;
     int lx = (int)4 * state.LX;
-    int ry = (int)-3 * state.RY;
     int rx = (int)3 * state.RX;
+    int ry = (int)-3 * state.RY;
 
     if (abs(ry) > abs(rx) && ((ry > 0 && ly < 0) || (ry < 0 && ly > 0))) {
         // Разворот
@@ -63,6 +64,7 @@ void Robot::updateSpeed() {
         // Обычное
         setSpeed(ly + lx + rx, ly - lx - rx, ly - lx + rx, ly + lx - rx);
     }
+#endif
 }
 
 void Robot::updateServo() {

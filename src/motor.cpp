@@ -80,12 +80,26 @@ MotorPWM::MotorPWM(const char* _name, uint8_t _pwmPin1, uint8_t _pwmPin2) : Moto
 }
 
 void MotorPWM::begin() {
+#ifdef ARDUINO_ARCH_ESP32
     if (pwmPin1) {
         ledcAttach(pwmPin1, 25000, 8);
     }
     if (pwmPin2) {
         ledcAttach(pwmPin2, 25000, 8);
     }
+#endif
+#ifdef ARDUINO_ARCH_STM32
+    minSpeed = 0;
+    maxSpeed = 100;
+    if (pwmPin1) {
+        pwmTimer1 = new HardwareTimer((TIM_TypeDef*)pinmap_peripheral(digitalPinToPinName(pwmPin1), PinMap_PWM));
+        pwmChannel1 = STM_PIN_CHANNEL(pinmap_function(digitalPinToPinName(pwmPin1), PinMap_PWM));
+    }
+    if (pwmPin2) {
+        pwmTimer2 = new HardwareTimer((TIM_TypeDef*)pinmap_peripheral(digitalPinToPinName(pwmPin2), PinMap_PWM));
+        pwmChannel2 = STM_PIN_CHANNEL(pinmap_function(digitalPinToPinName(pwmPin2), PinMap_PWM));
+    }
+#endif
 }
 
 void MotorPWM::setSpeed(int value) {
@@ -103,10 +117,22 @@ void MotorPWM::setSpeed(int value) {
     int newSpeed = back ? -absSpeed : absSpeed;
     if (speed != newSpeed) {
         speed = newSpeed;
-        if (pwmPin1 && pwmPin2) {
+#ifdef ARDUINO_ARCH_ESP32
+        if (pwmPin1) {
             ledcWrite(pwmPin1, back ? 0 : absSpeed);
+        }
+        if (pwmPin2) {
             ledcWrite(pwmPin2, back ? absSpeed : 0);
         }
+#endif
+#ifdef ARDUINO_ARCH_STM32
+        if (pwmTimer1) {
+            pwmTimer1->setPWM(pwmChannel1, pwmPin1, 25000, back ? 0 : absSpeed);
+        }
+        if (pwmTimer2) {
+            pwmTimer2->setPWM(pwmChannel2, pwmPin2, 25000, back ? absSpeed : 0);
+        }
+#endif
         print("[Motor %s] %d\n", name, speed);
     }
 }
@@ -131,8 +157,8 @@ void MotorMCPWM::begin() {
         .count_mode = MCPWM_TIMER_COUNT_MODE_UP,
         .period_ticks = 1000000 / 25000,
     };
-    maxSpeed = timerConfig.period_ticks;
-    minSpeed = 0.4f * timerConfig.period_ticks;
+    minSpeed = 0.0f * timerConfig.period_ticks;
+    maxSpeed = 1.0f * timerConfig.period_ticks;
     mcpwm_new_timer(&timerConfig, &mcpwmTimer);
     mcpwm_operator_config_t operatorConfig = {
         .group_id = group,

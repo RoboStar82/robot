@@ -54,12 +54,12 @@ void Lora::init() {
     print("[LoRa] begin(): 0x%02x\n", e);
 #endif
 #ifdef ROBOT_HAS_CONTROLLER_LORA
-    radio.setPacketReceivedAction(packetReceivedCallback);
+    radio.setIrqAction(packetReceivedCallback);
     e = radio.startReceive();
     print("[LoRa] startReceive(): 0x%02x\n", e);
 #endif
 #ifdef ROBOT_HAS_PROXY_LORA
-    radio.setPacketSentAction(packetSentCallback);
+    radio.setIrqAction(packetSentCallback);
 #endif
 }
 

@@ -62,8 +62,8 @@ class Lora {
 #endif
 
     ConfigLoRa_t configLoRa = {
-        .frequency = 868.0,
-        .bandwidth = 125.0,
+        .frequency = RADIOLIB_UNIT_MEGA(868),
+        .bandwidth = RADIOLIB_UNIT_KILO(125),
         .spreadingFactor = 7,
         .codingRate = 5,
 #ifdef LORA_SYNC_WORD
@@ -74,10 +74,10 @@ class Lora {
     };
 
     ConfigFSK_t configFSK = {
-        .frequency = 868.0,
-        .bitRate = 4.8,
-        .frequencyDeviation = 5.0,
-        .receiverBandwidth = 125.0,
+        .frequency = RADIOLIB_UNIT_MEGA(868),
+        .bitRate = 4800,
+        .frequencyDeviation = RADIOLIB_UNIT_KILO(5),
+        .receiverBandwidth = RADIOLIB_UNIT_KILO(125),
         .power = 16,
         .preambleLength = 16,
     };

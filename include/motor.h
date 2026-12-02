@@ -61,6 +61,12 @@ class MotorPWM : Motor {
     using Motor::speed;
     uint8_t pwmPin1 = 0;
     uint8_t pwmPin2 = 0;
+#ifdef ARDUINO_ARCH_STM32
+    HardwareTimer* pwmTimer1 = nullptr;
+    HardwareTimer* pwmTimer2 = nullptr;
+    uint32_t pwmChannel1 = 0;
+    uint32_t pwmChannel2 = 0;
+#endif
 };
 
 #ifdef ARDUINO_ARCH_ESP32

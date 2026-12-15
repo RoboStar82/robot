@@ -7,13 +7,14 @@
 
 #include "print.h"
 
-#ifdef ROBOT_HAS_MOTOR_MCPWM
+#ifdef ROBOT_HAS_MOTOR_MAIN
+#ifdef ROBOT_HAS_MOTOR_MAIN_MCPWM
 MotorMCPWM motorLF = MotorMCPWM("LF", ROBOT_MOTOR_LF_PIN1, ROBOT_MOTOR_LF_PIN2);
 MotorMCPWM motorRF = MotorMCPWM("RF", ROBOT_MOTOR_RF_PIN1, ROBOT_MOTOR_RF_PIN2);
 MotorMCPWM motorLB = MotorMCPWM("LB", ROBOT_MOTOR_LB_PIN1, ROBOT_MOTOR_LB_PIN2);
 MotorMCPWM motorRB = MotorMCPWM("RB", ROBOT_MOTOR_RB_PIN1, ROBOT_MOTOR_RB_PIN2);
 #else
-#ifdef ROBOT_HAS_MOTOR_PWM
+#ifdef ROBOT_HAS_MOTOR_MAIN_PWM
 MotorPWM motorLF = MotorPWM("LF", ROBOT_MOTOR_LF_PIN1, ROBOT_MOTOR_LF_PIN2);
 MotorPWM motorRF = MotorPWM("RF", ROBOT_MOTOR_RF_PIN1, ROBOT_MOTOR_RF_PIN2);
 MotorPWM motorLB = MotorPWM("LB", ROBOT_MOTOR_LB_PIN1, ROBOT_MOTOR_LB_PIN2);
@@ -23,6 +24,40 @@ Motor motorLF = Motor("LF");
 Motor motorRF = Motor("RF");
 Motor motorLB = Motor("LB");
 Motor motorRB = Motor("RB");
+#endif
+#endif
+#endif
+
+#ifdef ROBOT_HAS_MOTOR_SECONDARY
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_MCPWM
+#ifdef ROBOT_HAS_MOTOR_5
+MotorMCPWM motor5 = MotorMCPWM("5", ROBOT_MOTOR_5_PIN1, ROBOT_MOTOR_5_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+MotorMCPWM motor6 = MotorMCPWM("6", ROBOT_MOTOR_6_PIN1, ROBOT_MOTOR_6_PIN2);
+#endif
+#else
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM_UART
+Uart motorSerial(ROBOT_MOTOR_SECONDARY_UART_RX_PIN, ROBOT_MOTOR_SECONDARY_UART_TX_PIN);
+#endif
+#ifdef ROBOT_HAS_MOTOR_5
+MotorPWM motor5 = MotorPWM("5", ROBOT_MOTOR_5_PIN1, ROBOT_MOTOR_5_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+MotorPWM motor6 = MotorPWM("6", ROBOT_MOTOR_6_PIN1, ROBOT_MOTOR_6_PIN2);
+#endif
+#else
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
+Uart motorSerial(ROBOT_MOTOR_SECONDARY_UART_RX_PIN, ROBOT_MOTOR_SECONDARY_UART_TX_PIN);
+#ifdef ROBOT_HAS_MOTOR_5
+MotorUart motor5 = MotorUart("5");
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+MotorUart motor6 = MotorUart("6");
+#endif
+#endif
+#endif
 #endif
 #endif
 
@@ -136,6 +171,40 @@ void MotorPWM::setSpeed(int value) {
         print("[Motor %s] %d\n", name, speed);
     }
 }
+
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
+
+MotorUart::MotorUart(const char* _name) : Motor(_name) {
+}
+
+void MotorUart::begin() {
+}
+
+void MotorUart::setSpeed(int value) {
+    bool back = value < 0;
+    uint absSpeed = back ? -value : value;
+    if (absSpeed) {
+        if (minSpeed < maxSpeed) {
+            if (absSpeed < 0xff) {
+                absSpeed = minSpeed + absSpeed * (maxSpeed - minSpeed) / 0xff;
+            } else {
+                absSpeed = maxSpeed;
+            }
+        }
+    }
+    int newSpeed = back ? -absSpeed : absSpeed;
+    if (speed != newSpeed) {
+        speed = newSpeed;
+        char data[6] = {0};
+        snprintf(data, sizeof(data), "M%s%s%02x", name, back ? "-" : "+", absSpeed);
+        data[sizeof(data) - 1] = '\n';
+        motorSerial.write(data, sizeof(data));
+        data[sizeof(data) - 1] = '\0';
+        print("[Motor %s] %d %s\n", name, speed, data);
+    }
+}
+
+#endif
 
 #ifdef ARDUINO_ARCH_ESP32
 

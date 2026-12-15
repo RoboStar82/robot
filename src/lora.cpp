@@ -44,19 +44,27 @@ void Lora::init() {
     int e;
 #ifdef ROBOT_HAS_LORA_FSK
     e = radio.beginFSK(configFSK);
+#ifdef LORA_DEBUG
     print("[LoRa] beginFSK(): 0x%02x\n", e);
+#endif
 #ifdef LORA_SYNC_WORD
     e = radio.setSyncWord((uint8_t*)LORA_SYNC_WORD, strlen(LORA_SYNC_WORD));
+#ifdef LORA_DEBUG
     print("[LoRa] setSyncWord(): 0x%02x\n", e);
+#endif
 #endif
 #else
     e = radio.begin(configLoRa);
+#ifdef LORA_DEBUG
     print("[LoRa] begin(): 0x%02x\n", e);
+#endif
 #endif
 #ifdef ROBOT_HAS_CONTROLLER_LORA
     radio.setIrqAction(packetReceivedCallback);
     e = radio.startReceive();
+#ifdef LORA_DEBUG
     print("[LoRa] startReceive(): 0x%02x\n", e);
+#endif
 #endif
 #ifdef ROBOT_HAS_PROXY_LORA
     radio.setIrqAction(packetSentCallback);
@@ -66,14 +74,18 @@ void Lora::init() {
 void Lora::reset() {
     int e;
     e = radio.reset();
+#ifdef LORA_DEBUG
     print("[LoRa] reset(): 0x%02x\n", e);
+#endif
     init();
 }
 
 void Lora::sleep() {
     int e;
     e = radio.sleep(true);
+#ifdef LORA_DEBUG
     print("[LoRa] sleep(): 0x%02x\n", e);
+#endif
     if (e == RADIOLIB_ERR_NONE) {
         isSleeping = true;
 #ifdef ROBOT_HAS_LED
@@ -85,7 +97,9 @@ void Lora::sleep() {
 void Lora::wakeup() {
     int e;
     e = radio.standby();
+#ifdef LORA_DEBUG
     print("[LoRa] wakeup(): 0x%02x\n", e);
+#endif
     if (e != RADIOLIB_ERR_NONE) {
         reset();
     }
@@ -114,11 +128,15 @@ void Lora::onControllerChange() {
 
 bool Lora::readControllerState() {
     size_t length = radio.getPacketLength();
+#ifdef LORA_DEBUG
     print("[LoRa] packet length: %d\n", length);
+#endif
     if (length == CONTROLLER_STATE_SIZE) {
         uint8_t data[CONTROLLER_STATE_SIZE] = {0, 0, 0, 0, 0, 0, 0, 0};
         if (radio.readData(data, length) == RADIOLIB_ERR_NONE) {
+#ifdef LORA_DEBUG
             print("[LoRa] packet: 0x%02x%02x%02x%02x%02x%02x%02x%02x\n", data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
+#endif
 #ifdef ROBOT_HAS_CONTROLLER
             controller.onInput(data, length);
 #endif
@@ -134,14 +152,18 @@ bool Lora::sendControllerState() {
     uint8_t data[CONTROLLER_STATE_SIZE];
     controller.getState(data);
     int e = radio.startTransmit(data, CONTROLLER_STATE_SIZE);
+#ifdef LORA_DEBUG
     print("[LoRa] startTransmit(): 0x%02x\n", e);
+#endif
     if (e == RADIOLIB_ERR_NONE) {
 #ifdef ROBOT_HAS_LED
         led.setLoraSending(true);
 #endif
         r = ulTaskNotifyTakeMS(true, 1000) == pdTRUE;
         e = radio.finishTransmit();
+#ifdef LORA_DEBUG
         print("[LoRa] finishTransmit(): 0x%02x\n", e);
+#endif
 #ifdef ROBOT_HAS_LED
         led.setLoraSending(false);
 #endif

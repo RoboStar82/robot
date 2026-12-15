@@ -103,7 +103,11 @@ void setup() {
 #ifdef ROBOT_HAS_TFLM
     tflm.begin();
 #endif
+#ifdef ARDUINO_WEACT_MINI_F411CEU6
+    robot.task();
+#else
     robot.begin();
+#endif
 #ifdef ARDUINO_ARCH_STM32
     vTaskStartScheduler();
 #endif

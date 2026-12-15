@@ -69,6 +69,24 @@ class MotorPWM : Motor {
 #endif
 };
 
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
+class MotorUart : Motor {
+   public:
+    MotorUart(const char* name);
+    virtual ~MotorUart() = default;
+
+    void begin();
+
+    using Motor::getName;
+
+    void setSpeed(int value);
+
+   protected:
+    using Motor::name;
+    using Motor::speed;
+};
+#endif
+
 #ifdef ARDUINO_ARCH_ESP32
 class MotorMCPWM : MotorPWM {
    public:
@@ -112,13 +130,14 @@ class MotorMCPWM : MotorPWM {
 };
 #endif
 
-#ifdef ROBOT_HAS_MOTOR_MCPWM
+#ifdef ROBOT_HAS_MOTOR_MAIN
+#ifdef ROBOT_HAS_MOTOR_MAIN_MCPWM
 extern MotorMCPWM motorLF;
 extern MotorMCPWM motorRF;
 extern MotorMCPWM motorLB;
 extern MotorMCPWM motorRB;
 #else
-#ifdef ROBOT_HAS_MOTOR_PWM
+#ifdef ROBOT_HAS_MOTOR_MAIN_PWM
 extern MotorPWM motorLF;
 extern MotorPWM motorRF;
 extern MotorPWM motorLB;
@@ -128,5 +147,39 @@ extern Motor motorLF;
 extern Motor motorRF;
 extern Motor motorLB;
 extern Motor motorRB;
+#endif
+#endif
+#endif
+
+#ifdef ROBOT_HAS_MOTOR_SECONDARY
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_MCPWM
+#ifdef ROBOT_HAS_MOTOR_5
+extern MotorMCPWM motor5;
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+extern MotorMCPWM motor6;
+#endif
+#else
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM_UART
+extern Uart motorSerial;
+#endif
+#ifdef ROBOT_HAS_MOTOR_5
+extern MotorPWM motor5;
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+extern MotorPWM motor6;
+#endif
+#else
+#ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
+extern Uart motorSerial;
+#ifdef ROBOT_HAS_MOTOR_5
+extern MotorUart motor5;
+#endif
+#ifdef ROBOT_HAS_MOTOR_6
+extern MotorUart motor6;
+#endif
+#endif
+#endif
 #endif
 #endif

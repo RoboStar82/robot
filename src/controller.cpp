@@ -152,8 +152,14 @@ void Controller::onChange(ControllerState_t oldState) {
 #ifdef ROBOT_HAS_PROXY_LORA
     lora.onControllerChange();
 #endif
-#ifdef ROBOT_HAS_CHASSIS
+#ifdef ROBOT_HAS_MOTOR_MAIN
     robot.needUpdateSpeed();
+#endif
+#ifdef ROBOT_HAS_MOTOR_SECONDARY
+    robot.needUpdateOther();
+#endif
+#ifdef ROBOT_HAS_SERVO
+    robot.needUpdateServo();
 #endif
     printState(state);
 }

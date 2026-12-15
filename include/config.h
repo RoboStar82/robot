@@ -20,3 +20,7 @@
 #ifdef ARDUINO_WEACT_MINI_H743VIT6
 #include "config/weact_mini_stm32h743vit6.h"
 #endif
+
+#ifdef ARDUINO_WEACT_MINI_F411CEU6
+#include "config/weact_mini_stm32f411ceu6.h"
+#endif

@@ -111,7 +111,7 @@
 
 Драйвер лидара RPLIDAR C1 [уже готов](https://github.com/RoboStar82/robot/tree/2026)
 
---
+---
 
 https://vk.ru/robostar82new 💙
 

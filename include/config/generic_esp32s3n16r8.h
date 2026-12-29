@@ -32,6 +32,6 @@
 #define PROXY_TX_PIN 1
 #define PROXY_RX_PIN 2
 
-#define ProxySerial Serial2
+#define proxySerial Serial2
 
 #endif

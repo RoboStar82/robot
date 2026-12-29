@@ -81,7 +81,7 @@ size_t Reader::read(Stream& stream, std::string& source) {
 
 void Reader::task() {
 #ifdef ROBOT_HAS_PROXY_UART
-    ProxySerial.begin(115200, SERIAL_8N1, PROXY_RX_PIN, PROXY_TX_PIN);
+    proxySerial.begin(115200, SERIAL_8N1, PROXY_RX_PIN, PROXY_TX_PIN);
 #endif
     while (true) {
         std::string source;
@@ -99,23 +99,23 @@ void Reader::task() {
             script.run(source.c_str(), length);
 #endif
 #ifdef ROBOT_HAS_PROXY_UART
-            ProxySerial.write(source.c_str(), length);
+            proxySerial.write(source.c_str(), length);
 #endif
             vTaskDelayMS(1);
         } else {
             vTaskDelayMS(100);
         }
 #ifdef ROBOT_HAS_PROXY_UART
-        if (ProxySerial.available() > 0) {
+        if (proxySerial.available() > 0) {
             char c;
             do {
-                c = ProxySerial.read();
+                c = proxySerial.read();
 #ifdef ROBOT_HAS_WRITER
                 writer.write(c);
 #else
                 Serial.write(c);
 #endif
-            } while (ProxySerial.available() > 0);
+            } while (proxySerial.available() > 0);
             vTaskDelayMS(1);
         }
 #endif

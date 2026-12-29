@@ -30,6 +30,12 @@ typedef struct {
     bool buffering;
 } ScriptCode_t;
 
+/**
+ * Интерпретатор JavaScript на основе Micro QuickJS
+ * Выполнение скрипта происходит в отдельной задаче FreeRTOS
+ * Вызов script.run() ставит выполнение скрипта в очередь
+ * Скрипты из очереди выполняются по одному через exec()
+ */
 class Script {
    public:
     Script();

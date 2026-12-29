@@ -61,6 +61,10 @@
 #include "camera.h"
 #endif
 
+#ifdef ROBOT_HAS_LIDAR
+#include "lidar.h"
+#endif
+
 #ifdef ROBOT_HAS_TFLM
 #include "tflm.h"
 #endif
@@ -106,6 +110,9 @@ void setup() {
 #endif
 #ifdef ROBOT_HAS_CAMERA
     camera.begin();
+#endif
+#ifdef ROBOT_HAS_LIDAR
+    lidar.begin();
 #endif
 #ifdef ROBOT_HAS_TFLM
     tflm.begin();

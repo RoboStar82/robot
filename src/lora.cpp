@@ -17,10 +17,6 @@
 #include "led.h"
 #endif
 
-#ifdef ROBOT_HAS_TEA
-#include "tea.h"
-#endif
-
 #include "print.h"
 
 Lora lora;

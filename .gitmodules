@@ -28,6 +28,12 @@
 [submodule "lib/heltec-eink-modules"]
 	path = lib/heltec-eink-modules
 	url = https://github.com/todd-herbert/heltec-eink-modules
+[submodule "lib/lsm6dsox-pid/lsm6dsox-pid"]
+	path = lib/lsm6dsox-pid/lsm6dsox-pid
+	url = https://github.com/STMicroelectronics/lsm6dsox-pid
+[submodule "lib/lsm6dsv-pid/lsm6dsv-pid"]
+	path = lib/lsm6dsv-pid/lsm6dsv-pid
+	url = https://github.com/STMicroelectronics/lsm6dsv-pid
 [submodule "lib/micropython/micropython"]
 	path = lib/micropython/micropython
 	url = https://github.com/micropython/micropython

@@ -1,0 +1,26 @@
+{
+  "name": "STMicroelectronics LSM6DSOX",
+  "description": "LSM6DSOX platform independent driver based on Standard C language and compliant with MISRA standard",
+  "keywords": "LSM6DSOX",
+  "authors": [
+    {
+      "name": "STMicroelectronics",
+      "url": "https://github.com/STMicroelectronics"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/STMicroelectronics/lsm6dsox-pid"
+  },
+  "version": "3.3.1",
+  "framework": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "lsm6dsox-pid",
+    "includeDir": "lsm6dsox-pid",
+    "srcFilter": [
+      "-<*>",
+      "+<lsm6dsox_reg.c>"
+    ]
+  }
+}

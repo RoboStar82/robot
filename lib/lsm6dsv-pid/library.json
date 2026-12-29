@@ -1,0 +1,26 @@
+{
+  "name": "STMicroelectronics LSM6DSV",
+  "description": "LSM6DSV platform independent driver based on Standard C language and compliant with MISRA C",
+  "keywords": "LSM6DSV",
+  "authors": [
+    {
+      "name": "STMicroelectronics",
+      "url": "https://github.com/STMicroelectronics"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/STMicroelectronics/lsm6dsv-pid"
+  },
+  "version": "5.1.1",
+  "framework": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "lsm6dsv-pid",
+    "includeDir": "lsm6dsv-pid",
+    "srcFilter": [
+      "-<*>",
+      "+<lsm6dsv_reg.c>"
+    ]
+  }
+}

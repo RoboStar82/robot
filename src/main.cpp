@@ -25,6 +25,10 @@
 #include "led.h"
 #endif
 
+#ifdef ROBOT_HAS_IMU
+#include "imu.h"
+#endif
+
 #ifdef ROBOT_HAS_LORA
 #include "lora.h"
 #endif
@@ -66,6 +70,9 @@ void setup() {
     print("[main] %s (%s.local) Firmware: %u (%s)\n", BLE_DEVICE_NAME, NET_HOSTNAME, BUILD_TIMESTAMP, BUILD_DATETIME);
 #ifdef ROBOT_HAS_LED
     led.begin();
+#endif
+#ifdef ROBOT_HAS_IMU
+    imu.begin();
 #endif
 #ifdef ROBOT_HAS_READER
     reader.begin();

@@ -9,6 +9,11 @@
 
 #include "config.h"
 
+/**
+ * Отдельная задача FreeRTOS для чтения данных из нескольких потоков, включая Serial и otaUart
+ * Полученные данные перенаправляются в proxySerial и интерпретаторам Python и JavaScript
+ * Эта же задача перенаправляет данные из proxySerial в Serial или writer
+ */
 class Reader {
    public:
     Reader();

@@ -51,6 +51,11 @@ size_t Writer::write(uint8_t c) {
         txBuffer[txLength] = c;
         txLength++;
     } else {
+        // Переполнение буфера на 1 байт
+        // Данные в буфере сдвигаются влево на 1 байт
+        // В конец буфера копируется 1 байт данных
+        // В начало буфера записывается \n...\n
+        // Позиция txSerial сдвигается влево
         memmove(txBuffer, txBuffer + 1, sizeof(txBuffer) - 1);
         txBuffer[txLength - 1] = c;
         txBuffer[0] = txBuffer[4] = '\n';
@@ -78,29 +83,41 @@ size_t Writer::write(const uint8_t* buffer, size_t length) {
         return r;
     }
     if (length >= sizeof(txBuffer)) {
+        // Новые данные полностью заполняют буфер
+        // Плюс возникает переполнение буфера на length - sizeof(txBuffer) байт
+        // Начальная часть новых данных отбрасывается
+        // Конечная часть новых данных, которая помещается, копируется в буфер
+        // В начало буфера записывается \n...\n
+        // Позиция txSerial обнуляется
         memcpy(txBuffer, buffer + length - sizeof(txBuffer), sizeof(txBuffer));
         txLength = sizeof(txBuffer);
         txBuffer[0] = txBuffer[4] = '\n';
         txBuffer[1] = txBuffer[2] = txBuffer[3] = '.';
         txSerial = 0;
-        r = sizeof(txBuffer) - 5;
     } else if (txLength + length > sizeof(txBuffer)) {
+        // Новые данные не полностью заполняют буфер, но старые данные плюс новые данные – полностью
+        // Плюс возникает переполнение буфера на txLength + length - sizeof(txBuffer) байт
+        // Данные в буфере сдвигаются влево на txLength + length - sizeof(txBuffer) байт
+        // Новые данные копируются в конец буфера и полностью его заполняют
+        // В начало буфера записывается \n...\n
+        // Позиция txSerial сдвигается влево на txLength + length - sizeof(txBuffer) байт
         size_t shift = txLength + length - sizeof(txBuffer);
-        memmove(txBuffer, txBuffer + shift, sizeof(txBuffer) - length);
+        memmove(txBuffer, txBuffer + shift, txLength - shift);
         txLength = sizeof(txBuffer);
         txBuffer[0] = txBuffer[4] = '\n';
         txBuffer[1] = txBuffer[2] = txBuffer[3] = '.';
         if (txSerial <= shift + 4) {
             txSerial = 0;
         } else {
-            txSerial -= shift + 4;
+            txSerial -= shift;
         }
-        r = length;
     } else {
+        // Новые данные полностью помещаются в буфер после старых данных
+        // Новые данные копируются после старых данных
         memcpy(txBuffer + txLength, buffer, length);
         txLength += length;
-        r = length;
     }
+    r = length;
     xSemaphoreGive(txLock);
     uint8_t c = buffer[txLength - 1];
     if (txLength >= sizeof(txBuffer) || c == '\n' || c == '\r' || c == '\3' || c == '\4' || c == '\0') {
@@ -137,10 +154,13 @@ void Writer::task() {
             if (!txLength) {
                 continue;
             }
-            if (txLength > txSerial) {
+            if (txSerial < txLength) {
                 if (xSemaphoreTake(txLock, 1) != pdTRUE) {
                     continue;
                 }
+                // Позиция txSerial не в конце буфера
+                // Данные из буфера начиная с txSerial и заканчивая txLength отправляются через Serial
+                // Позиция txSerial достигает txLength
                 size_t length = txLength - txSerial;
                 uint8_t buffer[length];
                 memcpy(buffer, &txBuffer[txSerial], length);
@@ -153,6 +173,8 @@ void Writer::task() {
                 if (xSemaphoreTake(txLock, 1) != pdTRUE) {
                     continue;
                 }
+                // Все данные из буфера отправляются через otaUart
+                // Позиция txSerial и txLength обнуляются
                 size_t length = txLength;
                 uint8_t buffer[length];
                 memcpy(buffer, txBuffer, length);

@@ -9,6 +9,11 @@
 
 #include "config.h"
 
+/**
+ * Асинхронная неблокирующая замена стандартного Serial с большим буфером записи
+ * Вместо стандартного Serial.print() используем полностью аналогичный writer.print(), записывающий данные в буфер
+ * Отдельная задача FreeRTOS получает данные из буфера и копирует их в несколько потоков, включая Serial и otaUart
+ */
 class Writer : public Print {
    public:
     Writer();
@@ -34,13 +39,33 @@ class Writer : public Print {
    protected:
     TaskHandle_t taskHandle = nullptr;
 
+    /**
+     * Изменённый глобальный stdout для ESP32
+     */
     FILE* stdoutReplaced = nullptr;
 
+    /**
+     * Блокировка работы с буфером записи
+     */
     SemaphoreHandle_t txLock = xSemaphoreCreateMutex();
 
+    /**
+     * Буфер записи
+     */
     uint8_t txBuffer[4096];
-    size_t txSerial = 0;
+
+    /**
+     * Количество данных в буфере записи
+     */
     size_t txLength = 0;
+
+    /**
+     * Позиция данных в буфере записи, отправленных через Serial, не превышающая txLength
+     * В отличие от otaUart, который может быть подключен или не подключен, Serial работает постоянно
+     * Поэтому при отправке данных через Serial буфер записи не очищается, а позиция txSerial увеличивается, пока не достигнет txLength
+     * После того, как все данные из буфера записи отправлены, txSerial и txLength обнуляются
+     */
+    size_t txSerial = 0;
 
     static inline void task(void* arg);
 };

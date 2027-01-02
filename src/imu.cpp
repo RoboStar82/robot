@@ -55,11 +55,11 @@ float imu_bits2float(uint32_t bits) {
     return r;
 }
 
-quaternion_t imu_data2quaternion(uint8_t* data) {
+IMUQuaternion_t imu_data2quaternion(uint8_t* data) {
     uint16_t raw_x = ((uint16_t)data[1] << 8) | data[0];
     uint16_t raw_y = ((uint16_t)data[3] << 8) | data[2];
     uint16_t raw_z = ((uint16_t)data[5] << 8) | data[4];
-    quaternion_t r = {
+    IMUQuaternion_t r = {
         .w = 0,
         .x = imu_bits2float(lsm6dsv_from_f16_to_f32(raw_x)),
         .y = imu_bits2float(lsm6dsv_from_f16_to_f32(raw_y)),
@@ -72,8 +72,8 @@ quaternion_t imu_data2quaternion(uint8_t* data) {
     return r;
 }
 
-angle_t imu_quaternion2angle(quaternion_t q) {
-    angle_t r;
+IMUState_t imu_quaternion2state(IMUQuaternion_t q) {
+    IMUState_t r;
 
     float sinr_cosp = 2.0f * (q.w * q.x + q.y * q.z);
     float cosr_cosp = 1.0f - 2.0f * (q.x * q.x + q.y * q.y);
@@ -125,6 +125,28 @@ void IMU::init() {
     lsm6dsv_get_device_id(&imuLSM6DSx, &imu_id);
 }
 
+IMUState_t IMU::getState() {
+    return state;
+}
+
+bool IMU::setState(IMUState_t newState) {
+    if (abs(newState.x - state.x) > 0.5 || abs(newState.y - state.y) > 0.5 || abs(newState.z - state.z) > 0.5) {
+        IMUState_t oldState = state;
+        state = newState;
+        onChange(oldState);
+        return true;
+    }
+    return false;
+}
+
+void IMU::onChange(IMUState_t oldState) {
+    printState(state);
+}
+
+void IMU::printState(IMUState_t state) {
+    print("[IMU] X: %d Y: %d Z: %d\n", (int)state.x, (int)state.y, (int)state.z);
+}
+
 void IMU::task() {
     init();
     print("[IMU] device id: 0x%02x\n", imu_id);
@@ -151,20 +173,17 @@ void IMU::task() {
             lsm6dsv_get_fifo_status(&imuLSM6DSx, &fifo_status);
             if (fifo_status.fifo_th == 1) {
                 uint16_t count = fifo_status.fifo_level;
-                angle_t a;
+                IMUState_t newState;
                 while (count--) {
                     lsm6dsv_fifo_out_raw_t fifo_data;
                     lsm6dsv_get_fifo_out_raw(&imuLSM6DSx, &fifo_data);
                     switch (fifo_data.tag) {
                         case LSM6DSV_SFLP_GAME_ROTATION_VECTOR_TAG:
-                            a = imu_quaternion2angle(imu_data2quaternion(fifo_data.data));
+                            newState = imu_quaternion2state(imu_data2quaternion(fifo_data.data));
                             break;
                     }
                 }
-                if (roundf(angle.x) != roundf(a.x) || roundf(angle.y) != roundf(a.y) || roundf(angle.z) != roundf(a.z)) {
-                    angle = a;
-                    print("[IMU] X: %d Y: %d Z: %d\n", (int)a.x, (int)a.y, (int)a.z);
-                }
+                setState(newState);
             }
             vTaskDelayMS(100);
         }

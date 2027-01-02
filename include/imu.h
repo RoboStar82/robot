@@ -15,13 +15,13 @@ typedef struct {
     float x;
     float y;
     float z;
-} quaternion_t;
+} IMUQuaternion_t;
 
 typedef struct {
     float x;
     float y;
     float z;
-} angle_t;
+} IMUState_t;
 
 class IMU {
    public:
@@ -34,11 +34,19 @@ class IMU {
     void init();
     void task();
 
+    IMUState_t getState();
+
+    bool setState(IMUState_t newState);
+
+    void onChange(IMUState_t oldState);
+
+    void printState(IMUState_t state);
+
    protected:
     TaskHandle_t taskHandle = nullptr;
     QueueHandle_t taskQueue = xQueueCreate(4, sizeof(int));
 
-    angle_t angle;
+    IMUState_t state;
 
     static inline void task(void* arg);
 };

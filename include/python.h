@@ -19,6 +19,12 @@ typedef struct {
     bool buffering;
 } PythonCode_t;
 
+/**
+ * Интерпретатор Python на основе MicroPython
+ * Выполнение скрипта происходит в отдельной задаче FreeRTOS
+ * Вызов script.run() ставит выполнение скрипта в очередь
+ * Скрипты из очереди выполняются по одному через exec()
+ */
 class Python {
    public:
     Python();
@@ -49,5 +55,9 @@ class Python {
 
     static inline void task(void* arg);
 };
+
+extern "C" {
+#include "robot/robot_module.h"
+}
 
 extern Python python;

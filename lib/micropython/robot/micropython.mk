@@ -1,0 +1,4 @@
+
+SRC_USERMOD += $(USERMOD_DIR)/robot_module.c
+
+CFLAGS_USERMOD += -I$(USERMOD_DIR)

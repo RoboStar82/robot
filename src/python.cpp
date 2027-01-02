@@ -112,14 +112,16 @@ void Python::exec(const char* source, size_t length, const char* filename, bool*
     if (!nlr_push(&nlr)) {
         qstr qFilename = qstr_from_str(filename);
         mp_lexer_t* lexer = mp_lexer_new_from_str_len(qFilename, source, length, 0);
-        mp_parse_tree_t parsed = mp_parse(lexer, MP_PARSE_FILE_INPUT);
+        mp_parse_tree_t parsed = mp_parse(lexer, MP_PARSE_EVAL_INPUT);
         mp_obj_t module = mp_compile(&parsed, qFilename, true);
-        mp_call_function_0(module);
+        mp_obj_t r = mp_call_function_0(module);
+        print("[result] ");
+        mp_obj_print(r, PRINT_REPR);
+        print("\n");
         nlr_pop();
     } else {
         mp_obj_print_exception(&mp_plat_print, (mp_obj_t)nlr.ret_val);
     }
-    print("[result]");
     outputBuffering = false;
     if (finished != nullptr) {
         *finished = true;
@@ -154,6 +156,103 @@ mp_lexer_t* mp_lexer_new_from_file(qstr filename) {
 
 mp_import_stat_t mp_import_stat(const char* path) {
     return MP_IMPORT_STAT_NO_EXIST;
+}
+
+mp_obj_t mp_robot_delay(mp_obj_t ms_obj) {
+    int ms = mp_obj_get_int(ms_obj);
+    vTaskDelayMS(ms);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_delayMicroseconds(mp_obj_t us_obj) {
+    int us = mp_obj_get_int(us_obj);
+    vTaskDelayMicroseconds(us);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_robot_init(mp_obj_t self_obj) {
+    mp_robot_robot_obj_t* self = (mp_robot_robot_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_camera_init(mp_obj_t self_obj) {
+    mp_robot_camera_obj_t* self = (mp_robot_camera_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_controller_init(mp_obj_t self_obj) {
+    mp_robot_controller_obj_t* self = (mp_robot_controller_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_controller_getState(mp_obj_t self_obj) {
+    mp_robot_controller_obj_t* self = (mp_robot_controller_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_display_init(mp_obj_t self_obj) {
+    mp_robot_display_obj_t* self = (mp_robot_display_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_imu_init(mp_obj_t self_obj) {
+    mp_robot_imu_obj_t* self = (mp_robot_imu_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_imu_getState(mp_obj_t self_obj) {
+    mp_robot_imu_obj_t* self = (mp_robot_imu_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_lidar_init(mp_obj_t self_obj) {
+    mp_robot_lidar_obj_t* self = (mp_robot_lidar_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_motor_init(mp_obj_t self_obj) {
+    mp_robot_motor_obj_t* self = (mp_robot_motor_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_motor_getName(mp_obj_t self_obj) {
+    mp_robot_motor_obj_t* self = (mp_robot_motor_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_motor_getSpeed(mp_obj_t self_obj) {
+    mp_robot_motor_obj_t* self = (mp_robot_motor_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_motor_setSpeed(mp_obj_t self_obj, mp_obj_t value_obj) {
+    mp_robot_motor_obj_t* self = (mp_robot_motor_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_servo_init(mp_obj_t self_obj) {
+    mp_robot_servo_obj_t* self = (mp_robot_servo_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_servo_getName(mp_obj_t self_obj) {
+    mp_robot_servo_obj_t* self = (mp_robot_servo_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_servo_getAngle(mp_obj_t self_obj) {
+    mp_robot_servo_obj_t* self = (mp_robot_servo_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_servo_setAngle(mp_obj_t self_obj, mp_obj_t value_obj) {
+    mp_robot_servo_obj_t* self = (mp_robot_servo_obj_t*)(self_obj);
+    return mp_const_none;
+}
+
+mp_obj_t mp_robot_settings_init(mp_obj_t self_obj) {
+    mp_robot_settings_obj_t* self = (mp_robot_settings_obj_t*)(self_obj);
+    return mp_const_none;
 }
 
 #endif

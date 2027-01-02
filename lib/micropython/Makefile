@@ -1,11 +1,13 @@
 
+USER_C_MODULES = robot
+
 MICROPY_USE_COMPILER_PLUGIN = none
 
 include micropython/py/mkenv.mk
 
 PORT_STM32 = micropython/ports/stm32
 
-QSTR_DEFS += $(PORT_STM32)/qstrdefsport.h
+QSTR_DEFS += $(PORT_STM32)/qstrdefsport.h robot/qstrdefs.h
 
 QSTR_GLOBAL_DEPENDENCIES += port/mpconfigboard.h port/mpconfigboard_common.h build/genhdr/modstm_const.h
 

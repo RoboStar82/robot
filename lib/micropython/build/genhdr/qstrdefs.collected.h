@@ -22,6 +22,12 @@ Q(BytesIO)
 
 Q(BytesIO)
 
+Q(Camera)
+
+Q(Controller)
+
+Q(Display)
+
 Q(EOFError)
 
 Q(EOFError)
@@ -37,6 +43,8 @@ Q(Exception)
 Q(GeneratorExit)
 
 Q(GeneratorExit)
+
+Q(IMU)
 
 Q(IOBase)
 
@@ -62,6 +70,8 @@ Q(KeyboardInterrupt)
 
 Q(KeyboardInterrupt)
 
+Q(Lidar)
+
 Q(LookupError)
 
 Q(LookupError)
@@ -69,6 +79,8 @@ Q(LookupError)
 Q(MemoryError)
 
 Q(MemoryError)
+
+Q(Motor)
 
 Q(NameError)
 
@@ -90,9 +102,15 @@ Q(OverflowError)
 
 Q(OverflowError)
 
+Q(Robot)
+
 Q(RuntimeError)
 
 Q(RuntimeError)
+
+Q(Servo)
+
+Q(Settings)
 
 Q(StopAsyncIteration)
 
@@ -242,6 +260,26 @@ Q(__init__)
 
 Q(__init__)
 
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
+Q(__init__)
+
 Q(__int__)
 
 Q(__isub__)
@@ -259,6 +297,8 @@ Q(__main__)
 Q(__main__)
 
 Q(__module__)
+
+Q(__name__)
 
 Q(__name__)
 
@@ -484,6 +524,8 @@ Q(calcsize)
 
 Q(callable)
 
+Q(camera)
+
 Q(ceil)
 
 Q(chr)
@@ -524,6 +566,8 @@ Q(const)
 
 Q(const)
 
+Q(controller)
+
 Q(copy)
 
 Q(copy)
@@ -554,6 +598,10 @@ Q(degrees)
 
 Q(delattr)
 
+Q(delay)
+
+Q(delayMicroseconds)
+
 Q(deleter)
 
 Q(dict)
@@ -571,6 +619,8 @@ Q(dir)
 Q(disable)
 
 Q(discard)
+
+Q(display)
 
 Q(divmod)
 
@@ -664,6 +714,12 @@ Q(generator)
 
 Q(get)
 
+Q(getName)
+
+Q(getSpeed)
+
+Q(getState)
+
 Q(getattr)
 
 Q(getter)
@@ -687,6 +743,8 @@ Q(id)
 Q(imag)
 
 Q(implementation)
+
+Q(imu)
 
 Q(index)
 
@@ -786,6 +844,8 @@ Q(len)
 
 Q(length)
 
+Q(lidar)
+
 Q(list)
 
 Q(list)
@@ -837,6 +897,22 @@ Q(modf)
 Q(module)
 
 Q(modules)
+
+Q(motor5)
+
+Q(motor6)
+
+Q(motor7)
+
+Q(motor8)
+
+Q(motorLB)
+
+Q(motorLF)
+
+Q(motorRB)
+
+Q(motorRF)
 
 Q(mov)
 
@@ -974,6 +1050,12 @@ Q(rfind)
 
 Q(rindex)
 
+Q(robot)
+
+Q(robot)
+
+Q(robot)
+
 Q(round)
 
 Q(rsplit)
@@ -990,15 +1072,35 @@ Q(send)
 
 Q(sep)
 
+Q(servo1)
+
+Q(servo2)
+
+Q(servo3)
+
+Q(servo4)
+
+Q(servo5)
+
+Q(servo6)
+
+Q(servo7)
+
+Q(servo8)
+
 Q(set)
 
 Q(set)
+
+Q(setSpeed)
 
 Q(setattr)
 
 Q(setdefault)
 
 Q(setter)
+
+Q(settings)
 
 Q(signed)
 

@@ -30,31 +30,49 @@ Motor motorRB = Motor("RB");
 
 #ifdef ROBOT_HAS_MOTOR_SECONDARY
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_MCPWM
-#ifdef ROBOT_HAS_MOTOR_5
-MotorMCPWM motor5 = MotorMCPWM("5", MOTOR_5_PIN1, MOTOR_5_PIN2);
+#ifdef ROBOT_HAS_MOTOR5
+MotorMCPWM motor5 = MotorMCPWM("5", MOTOR5_PIN1, MOTOR5_PIN2);
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
-MotorMCPWM motor6 = MotorMCPWM("6", MOTOR_6_PIN1, MOTOR_6_PIN2);
+#ifdef ROBOT_HAS_MOTOR6
+MotorMCPWM motor6 = MotorMCPWM("6", MOTOR6_PIN1, MOTOR6_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+MotorMCPWM motor7 = MotorMCPWM("7", MOTOR7_PIN1, MOTOR7_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+MotorMCPWM motor8 = MotorMCPWM("8", MOTOR8_PIN1, MOTOR8_PIN2);
 #endif
 #else
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM_UART
 Uart motorSerial(MOTOR_SECONDARY_RX_PIN, MOTOR_SECONDARY_TX_PIN);
 #endif
-#ifdef ROBOT_HAS_MOTOR_5
-MotorPWM motor5 = MotorPWM("5", MOTOR_5_PIN1, MOTOR_5_PIN2);
+#ifdef ROBOT_HAS_MOTOR5
+MotorPWM motor5 = MotorPWM("5", MOTOR5_PIN1, MOTOR5_PIN2);
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
-MotorPWM motor6 = MotorPWM("6", MOTOR_6_PIN1, MOTOR_6_PIN2);
+#ifdef ROBOT_HAS_MOTOR6
+MotorPWM motor6 = MotorPWM("6", MOTOR6_PIN1, MOTOR6_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+MotorPWM motor7 = MotorPWM("7", MOTOR7_PIN1, MOTOR7_PIN2);
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+MotorPWM motor8 = MotorPWM("8", MOTOR8_PIN1, MOTOR8_PIN2);
 #endif
 #else
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
 Uart motorSerial(MOTOR_SECONDARY_RX_PIN, MOTOR_SECONDARY_TX_PIN);
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
 MotorUart motor5 = MotorUart("5");
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
+#ifdef ROBOT_HAS_MOTOR6
 MotorUart motor6 = MotorUart("6");
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+MotorUart motor7 = MotorUart("7");
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+MotorUart motor8 = MotorUart("8");
 #endif
 #endif
 #endif

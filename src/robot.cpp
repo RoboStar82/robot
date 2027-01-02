@@ -7,6 +7,7 @@
 
 #include "controller.h"
 #include "motor.h"
+#include "servo.h"
 #include "delay.h"
 #include "print.h"
 
@@ -72,7 +73,7 @@ void Robot::updateSpeed() {
 void Robot::updateOther() {
 #ifdef ROBOT_HAS_CONTROLLER
     ControllerState_t state = controller.getState();
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
     motor5.setSpeed(state.RA * 16);
 #endif
 #endif
@@ -130,59 +131,158 @@ void Robot::task() {
     motorSerial.begin(115200);
 #endif
 #endif
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
     motor5.begin();
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
+#ifdef ROBOT_HAS_MOTOR6
     motor6.begin();
 #endif
+#ifdef ROBOT_HAS_MOTOR7
+    motor7.begin();
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+    motor8.begin();
+#endif
+#endif
+
+#ifdef ROBOT_HAS_SERVO
+#ifdef ROBOT_HAS_SERVO1
+    servo1.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO2
+    servo2.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO3
+    servo3.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO4
+    servo4.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO5
+    servo5.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO6
+    servo6.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO7
+    servo7.begin();
+#endif
+#ifdef ROBOT_HAS_SERVO8
+    servo8.begin();
+#endif
+#endif
+
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM_UART
     char data[6] = {0};
+    char type = '\0';
+    char name = '\0';
     while (true) {
-        while (motorSerial.available() > 0 && motorSerial.peek() != 'M') {
-            motorSerial.read();
+        while (motorSerial.available() > 0) {
+            type = motorSerial.peek();
+            if (type != 'M' && type != 'm' && type != 'S' && type != 's') {
+                motorSerial.read();
+            }
         }
         while (motorSerial.available() < 5) {
             vTaskDelayMS(1);
         }
         motorSerial.readBytes(data, 5);
-        char name = data[1];
-        int speed = 0;
+        name = data[1];
+        int value = 0;
         if ('0' <= data[3] && data[3] <= '9') {
-            speed += 16 * (data[3] - '0');
+            value += 16 * (data[3] - '0');
         } else if ('a' <= data[3] && data[3] <= 'f') {
-            speed += 16 * (data[3] - 'a' + 10);
+            value += 16 * (data[3] - 'a' + 10);
         } else if ('A' <= data[3] && data[3] <= 'F') {
-            speed += 16 * (data[3] - 'A' + 10);
+            value += 16 * (data[3] - 'A' + 10);
         }
         if ('0' <= data[4] && data[4] <= '9') {
-            speed += data[4] - '0';
+            value += data[4] - '0';
         } else if ('a' <= data[4] && data[4] <= 'f') {
-            speed += data[4] - 'a' + 10;
+            value += data[4] - 'a' + 10;
         } else if ('A' <= data[4] && data[4] <= 'F') {
-            speed += data[4] - 'A' + 10;
+            value += data[4] - 'A' + 10;
         }
         if (data[2] == '-') {
-            speed = -speed;
+            value = -value;
         }
-        switch (name) {
-#ifdef ROBOT_HAS_MOTOR_5
-            case '5':
-                motor5.setSpeed(speed);
-                break;
+        switch (type) {
+            case 'M':
+            case 'm':
+                switch (name) {
+#ifdef ROBOT_HAS_MOTOR5
+                    case '5':
+                        motor5.setSpeed(value);
+                        break;
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
-            case '6':
-                motor6.setSpeed(speed);
-                break;
+#ifdef ROBOT_HAS_MOTOR6
+                    case '6':
+                        motor6.setSpeed(value);
+                        break;
 #endif
-            default:
+#ifdef ROBOT_HAS_MOTOR7
+                    case '7':
+                        motor7.setSpeed(value);
+                        break;
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+                    case '8':
+                        motor8.setSpeed(value);
+                        break;
+#endif
+                    default:
+                        break;
+                }
+                break;
+            case 'S':
+            case 's':
+                switch (name) {
+                    case '1':
+#ifdef ROBOT_HAS_SERVO1
+                        servo1.setAngle(value);
+#endif
+                        break;
+                    case '2':
+#ifdef ROBOT_HAS_SERVO2
+                        servo2.setAngle(value);
+#endif
+                        break;
+                    case '3':
+#ifdef ROBOT_HAS_SERVO3
+                        servo3.setAngle(value);
+#endif
+                        break;
+                    case '4':
+#ifdef ROBOT_HAS_SERVO4
+                        servo4.setAngle(value);
+#endif
+                        break;
+                    case '5':
+#ifdef ROBOT_HAS_SERVO5
+                        servo5.setAngle(value);
+#endif
+                        break;
+                    case '6':
+#ifdef ROBOT_HAS_SERVO6
+                        servo6.setAngle(value);
+#endif
+                        break;
+                    case '7':
+#ifdef ROBOT_HAS_SERVO7
+                        servo7.setAngle(value);
+#endif
+                        break;
+                    case '8':
+#ifdef ROBOT_HAS_SERVO8
+                        servo8.setAngle(value);
+#endif
+                        break;
+                }
                 break;
         }
-        snprintf(data, sizeof(data), "M%c%s%02x", name, speed < 0 ? "-" : "+", speed < 0 ? -speed : speed);
+        snprintf(data, sizeof(data), "%c%c%s%02x", type, name, value < 0 ? "-" : "+", value < 0 ? -value : value);
         motorSerial.printf("OK %s\n", data);
     }
-#endif
 #endif
 
     while (true) {

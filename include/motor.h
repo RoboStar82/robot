@@ -153,31 +153,49 @@ extern Motor motorRB;
 
 #ifdef ROBOT_HAS_MOTOR_SECONDARY
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_MCPWM
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
 extern MotorMCPWM motor5;
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
+#ifdef ROBOT_HAS_MOTOR6
 extern MotorMCPWM motor6;
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+extern MotorMCPWM motor7;
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+extern MotorMCPWM motor8;
 #endif
 #else
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_PWM_UART
 extern Uart motorSerial;
 #endif
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
 extern MotorPWM motor5;
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
+#ifdef ROBOT_HAS_MOTOR6
 extern MotorPWM motor6;
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+extern MotorPWM motor7;
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+extern MotorPWM motor8;
 #endif
 #else
 #ifdef ROBOT_HAS_MOTOR_SECONDARY_UART
 extern Uart motorSerial;
-#ifdef ROBOT_HAS_MOTOR_5
+#ifdef ROBOT_HAS_MOTOR5
 extern MotorUart motor5;
 #endif
-#ifdef ROBOT_HAS_MOTOR_6
+#ifdef ROBOT_HAS_MOTOR6
 extern MotorUart motor6;
+#endif
+#ifdef ROBOT_HAS_MOTOR7
+extern MotorUart motor7;
+#endif
+#ifdef ROBOT_HAS_MOTOR8
+extern MotorUart motor8;
 #endif
 #endif
 #endif
